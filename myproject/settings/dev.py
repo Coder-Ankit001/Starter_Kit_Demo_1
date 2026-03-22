@@ -1,7 +1,7 @@
 from .base import *  # noqa F403
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 # SECURITY WARNING: define the correct hosts in production!
 ALLOWED_HOSTS = ["*"]
@@ -14,7 +14,7 @@ try:
 except ImportError:
     pass
 
-if DEBUG:
+if DEBUG or ENVIRONMENT == "development":
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
