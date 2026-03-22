@@ -206,73 +206,73 @@ def get_first_env(*keys, default=None):
     return default
 
 
-# # Check for either DEFAULT_* (Divio) or AWS_* environment variables
+# Check for either DEFAULT_* (Divio) or AWS_* environment variables
 
-# # AWS_STORAGE_BUCKET_NAME: The name of the S3 bucket to use for storage.
-# AWS_STORAGE_BUCKET_NAME = get_first_env(
-#     "AWS_STORAGE_BUCKET_NAME", "DEFAULT_STORAGE_BUCKET"
-# )
+# AWS_STORAGE_BUCKET_NAME: The name of the S3 bucket to use for storage.
+AWS_STORAGE_BUCKET_NAME = get_first_env(
+    "AWS_STORAGE_BUCKET_NAME", "DEFAULT_STORAGE_BUCKET"
+)
 
-# # Only proceed if AWS_STORAGE_BUCKET_NAME is set
-# if AWS_STORAGE_BUCKET_NAME:
-#     # Add django-storages to the installed apps
-#     INSTALLED_APPS = INSTALLED_APPS + ["storages", "wagtail_storages"]
+# Only proceed if AWS_STORAGE_BUCKET_NAME is set
+if AWS_STORAGE_BUCKET_NAME:
+    # Add django-storages to the installed apps
+    INSTALLED_APPS = INSTALLED_APPS + ["storages", "wagtail_storages"]
 
-#     # https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-STORAGES
-#     STORAGES["default"]["BACKEND"] = "storages.backends.s3boto3.S3Boto3Storage"
+    # https://docs.djangoproject.com/en/stable/ref/settings/#std-setting-STORAGES
+    STORAGES["default"]["BACKEND"] = "storages.backends.s3boto3.S3Boto3Storage"
 
-#     # AWS_ACCESS_KEY_ID: The access key ID for authenticating with AWS S3.
-#     AWS_ACCESS_KEY_ID = get_first_env(
-#         "AWS_ACCESS_KEY_ID", "DEFAULT_STORAGE_ACCESS_KEY_ID"
-#     )
+    # AWS_ACCESS_KEY_ID: The access key ID for authenticating with AWS S3.
+    AWS_ACCESS_KEY_ID = get_first_env(
+        "AWS_ACCESS_KEY_ID", "DEFAULT_STORAGE_ACCESS_KEY_ID"
+    )
 
-#     # AWS_SECRET_ACCESS_KEY: The secret access key for authenticating with AWS S3.
-#     AWS_SECRET_ACCESS_KEY = get_first_env(
-#         "AWS_SECRET_ACCESS_KEY", "DEFAULT_STORAGE_SECRET_ACCESS_KEY"
-#     )
+    # AWS_SECRET_ACCESS_KEY: The secret access key for authenticating with AWS S3.
+    AWS_SECRET_ACCESS_KEY = get_first_env(
+        "AWS_SECRET_ACCESS_KEY", "DEFAULT_STORAGE_SECRET_ACCESS_KEY"
+    )
 
-#     # We generally use this setting in the production to put the S3 bucket
-#     # behind a CDN using a custom domain, e.g. media.llamasavers.com.
-#     # https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html#cloudfront
-#     if custom_domain := get_first_env(
-#         "AWS_S3_CUSTOM_DOMAIN", "DEFAULT_STORAGE_CUSTOM_DOMAIN"
-#     ):
-#         AWS_S3_CUSTOM_DOMAIN = custom_domain
+    # We generally use this setting in the production to put the S3 bucket
+    # behind a CDN using a custom domain, e.g. media.llamasavers.com.
+    # https://django-storages.readthedocs.io/en/latest/backends/amazon-S3.html#cloudfront
+    if custom_domain := get_first_env(
+        "AWS_S3_CUSTOM_DOMAIN", "DEFAULT_STORAGE_CUSTOM_DOMAIN"
+    ):
+        AWS_S3_CUSTOM_DOMAIN = custom_domain
 
-#     # When signing URLs is facilitated, the region must be set, because the
-#     # global S3 endpoint does not seem to support that. Set this only if
-#     # necessary.
-#     if region_name := get_first_env("AWS_S3_REGION_NAME", "DEFAULT_STORAGE_REGION"):
-#         AWS_S3_REGION_NAME = region_name
+    # When signing URLs is facilitated, the region must be set, because the
+    # global S3 endpoint does not seem to support that. Set this only if
+    # necessary.
+    if region_name := get_first_env("AWS_S3_REGION_NAME", "DEFAULT_STORAGE_REGION"):
+        AWS_S3_REGION_NAME = region_name
 
-#     # Customize the endpoint, for non-AWS environments
-#     if endpoint_url := os.environ.get("AWS_S3_ENDPOINT_URL", None):
-#         AWS_S3_ENDPOINT_URL = endpoint_url
+    # Customize the endpoint, for non-AWS environments
+    if endpoint_url := os.environ.get("AWS_S3_ENDPOINT_URL", None):
+        AWS_S3_ENDPOINT_URL = endpoint_url
 
-#     # This settings lets you force using http or https protocol when generating
-#     # the URLs to the files. Set https as default.
-#     # https://github.com/jschneier/django-storages/blob/10d1929de5e0318dbd63d715db4bebc9a42257b5/storages/backends/s3boto3.py#L217
-#     AWS_S3_URL_PROTOCOL = os.environ.get("AWS_S3_URL_PROTOCOL", "https:")
+    # This settings lets you force using http or https protocol when generating
+    # the URLs to the files. Set https as default.
+    # https://github.com/jschneier/django-storages/blob/10d1929de5e0318dbd63d715db4bebc9a42257b5/storages/backends/s3boto3.py#L217
+    AWS_S3_URL_PROTOCOL = os.environ.get("AWS_S3_URL_PROTOCOL", "https:")
 
-#     # Disables signing of the S3 objects' URLs. When set to True it
-#     # will append authorization querystring to each URL.
-#     AWS_QUERYSTRING_AUTH = False
+    # Disables signing of the S3 objects' URLs. When set to True it
+    # will append authorization querystring to each URL.
+    AWS_QUERYSTRING_AUTH = False
 
-#     # Do not allow overriding files on S3 as per Wagtail docs recommendation:
-#     # https://docs.wagtail.io/en/stable/advanced_topics/deploying.html#cloud-storage
-#     # Not having this setting may have consequences in losing files.
-#     AWS_S3_FILE_OVERWRITE = False
+    # Do not allow overriding files on S3 as per Wagtail docs recommendation:
+    # https://docs.wagtail.io/en/stable/advanced_topics/deploying.html#cloud-storage
+    # Not having this setting may have consequences in losing files.
+    AWS_S3_FILE_OVERWRITE = False
 
-#     # Make uploaded files public. If this is not desirable, this should be changed to
-#     # "private" and protected using a bucket policy or wagtail-storages.
-#     AWS_DEFAULT_ACL = "public-read"
+    # Make uploaded files public. If this is not desirable, this should be changed to
+    # "private" and protected using a bucket policy or wagtail-storages.
+    AWS_DEFAULT_ACL = "public-read"
 
-#     # Limit how large a file can be spooled into memory before it's written to disk.
-#     AWS_S3_MAX_MEMORY_SIZE = 2 * 1024 * 1024  # 2MB
+    # Limit how large a file can be spooled into memory before it's written to disk.
+    AWS_S3_MAX_MEMORY_SIZE = 2 * 1024 * 1024  # 2MB
 
-# # Django sets a maximum of 1000 fields per form by default, but particularly complex page models
-# # can exceed this limit within Wagtail's page editor.
-# DATA_UPLOAD_MAX_NUMBER_FIELDS = 10_000
+# Django sets a maximum of 1000 fields per form by default, but particularly complex page models
+# can exceed this limit within Wagtail's page editor.
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 10_000
 
 
 # Wagtail settings
