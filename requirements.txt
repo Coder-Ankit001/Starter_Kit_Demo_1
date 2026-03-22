@@ -1,0 +1,9 @@
+django>=4.2,<6.1
+wagtail>=7.3,<7.4
+dj-database-url
+psycopg[binary]
+whitenoise
+gunicorn==23.0.0
+django-storages[s3]
+wagtail-storages
+python-dotenv=1.2.2

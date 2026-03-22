@@ -1,0 +1,88 @@
+
+{% extends "base_page.html" %}
+{% load wagtailcore_tags wagtailimages_tags static %}
+{% load  %}
+
+{% block content %}
+    {% block breadcrumbs %}
+        {% include "navigation/breadcrumbs.html" %}
+    {% endblock %}
+    <div class="site-padding site-container md:flex md:flex-col gap-3">
+        <div class="pt-5 flex gap-1 md:gap-2.5">
+            <form action="{% pageurl page %}", method="GET">
+                <input 
+                type="text" 
+                placeholder="Search Anime" 
+                name="anime_q"
+                value="{{ query }}"
+                aria-labelledby="search-bar-all-anime"
+                class="border-[1px] border-mackerel-200 rounded-[4px] px-5 py-3 md:py-[12px] md:px-5 text-base md:text-lg bg-white dark:bg-mackerel-100 dark:text-white">
+                {% include "components/button.html" with type="submit" title="Search"%}
+            </form>
+        </div>
+        <h2 class="text-7xl font-semibold">Genre List</h2>
+        <div>
+            <div class="md:max-w-[100px] flex flex-wrap gap-2">
+                <a 
+                href="{% pageurl page %}"
+                class="
+                p-2 rounded-full text-sm font-codepro uppercase
+                {% if curr_genre == genre.slug %}
+                bg-mackerel-300 text-white
+                {% else %}
+                bg-mackerel-100 dark:bg-mackerel-400 text-mackerel-200 border-[1px] border-mackerel-300
+                hover:bg-mackerel-300 hover:text-white
+                {% endif %}
+                "
+                >
+                All anime
+                </a>
+                {% for genre in genres %}
+                    <a 
+                    href="{% pageurl page %}?genre={{ genre.slug }}"
+                    class="
+                    p-2 rounded-full text-sm font-codepro uppercase
+                    {% if curr_genre == genre %}
+                    bg-mackerel-300 text-white
+                    {% else %}
+                    bg-mackerel-100 dark:bg-mackerel-400 text-mackerel-200 border-[1px] border-mackerel-300
+                    hover:bg-mackerel-300 hover:text-white
+                    {% endif %}
+                    "
+                    >
+                    {{ genre }}
+                    </a>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="flex flex-col md:flex-row md:items-center py-20">
+            <h1 class="font-serif4 [word-spacing:-6px] font-bold text-8xl lg:text-10xl
+            md:pr-16
+            lg:pr-20
+            {% if page.introduction %}
+                md:border-r-[1px]
+                md:basis-2/6
+                border-grey-200
+            {% endif %}
+            ">
+                {% if curr_genre %}{{curr_genre}}{% else %}{{page.title}}{% endif %}
+            </h1>
+        </div>
+
+        
+        {% if paginator_page %}
+            <section class="grid grid-cols-1 gap-8 lg:gap-10 pb-20 md:pb-40">
+                {% for subpage in paginator_page %}
+                    {% include "components/card--anime.html" with page=subpage.specific %}
+                {% endfor %}
+
+                
+                {% if paginator %}
+                    {% include "components/pagination.html" with paginator_page=paginator_page %}
+                {% endif %}
+            </section>
+        {% endif %}
+    </div>
+
+{% endblock %}
+
