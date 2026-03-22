@@ -17,3 +17,6 @@ node_modules/
 coverage
 .python-version
 .vim
+
+node_modules/
+.ruff_cache/
