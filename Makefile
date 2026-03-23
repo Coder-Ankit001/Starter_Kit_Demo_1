@@ -3,6 +3,13 @@ init: load-data start
 start:
 	python ./manage.py runserver
 
+install:
+	pip install -r "requirements.txt"
+	
+setup:
+	python ./manage.py makemigrations
+	python ./manage.py migrate
+
 load-data:
 	python ./manage.py createcachetable
 	python ./manage.py migrate
