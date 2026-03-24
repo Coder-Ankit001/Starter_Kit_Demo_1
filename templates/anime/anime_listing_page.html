@@ -69,7 +69,7 @@
             </h1>
         </div>
 
-        
+
         {% if paginator_page %}
             <section class="grid grid-cols-1 gap-8 lg:gap-10 pb-20 md:pb-40">
                 {% for subpage in paginator_page %}
@@ -81,6 +81,10 @@
                     {% include "components/pagination.html" with paginator_page=paginator_page %}
                 {% endif %}
             </section>
+        {% else %}
+        <section class="flex justify-center items-center text-4xl font-semibold py-20">
+            No result found!
+        </section>
         {% endif %}
     </div>
 
